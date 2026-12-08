@@ -1,0 +1,31 @@
+[general]
+name=Mise en page cartographique
+qgisMinimumVersion=3.22
+# Sans cette ligne, l'extension est invisible sous QGIS 4 (voir « Liste d'espèces »).
+qgisMaximumVersion=4.99
+description=Builds a print layout whose legend contains only the layers checked in the Layers panel, and fills in the title, sources, date, format and scale blocks.
+about=A print layout takes the same twenty minutes every time: place a map frame, a legend, a title, a sources block, the date, the scale, a logo, and align all of it on the page. QGIS can save a template, but a template does not know today's layers: its legend shows what it showed, and has to be redone by hand.
+    This plugin adds a Processing algorithm that creates an A4 layout, portrait or landscape, whose legend contains only the vector layers currently checked in the Layers panel, in their display order and with their real symbology. Unchecking a group removes its layers, as on the map.
+    It also fills the blocks: title, subtitle, sources, date, format and scale, logo, accent rule. The scale bar and north arrow sit outside the map frame (bottom right), so they stay readable over aerial imagery. The sources block names the basemap only (checked raster layers): the rights in its metadata, otherwise its file name, otherwise the layer name; vector sources are added by hand.
+    The layout then opens in the designer, where everything stays movable. Nothing is exported, no layer is modified, and a layout of the same name is never overwritten.
+    The interface is in French.
+version=1.0.5
+author=Valérie Texier
+email=solution@terrargos.fr
+# Page d'accueil : celle du site (seul lien autorisé vers un site par la fiche publique).
+homepage=https://naturellementvotre.eco/plugin-qgis/#mise-en-page
+repository=https://github.com/texaverie13/qgis-mise-en-page
+tracker=https://github.com/texaverie13/qgis-mise-en-page/issues
+category=Plugins
+icon=icon.png
+# Essayée dans QGIS le 08/12/2026 : l'échelle suit le zoom.
+experimental=False
+deprecated=False
+hasProcessingProvider=yes
+tags=layout,print,legend,composer,cartography,map,atlas,template
+changelog=1.0.5 - The footer scale now follows the map zoom.
+    1.0.4 - Scale bar and north arrow: bottom right above the footer rule (legend below), at the bottom of the legend column aligned with the map (legend right).
+    1.0.3 - Scale bar and north arrow under the map, outside the frame; legend shows vector layers only; the sources block names the raster basemap only.
+    1.0.2 - The layout is built on the main thread: the map no longer stays on "Rendering map".
+    1.0.1 - Footer (sources, format, date) 3 mm from the page bottom; online basemaps (Google, OSM, WMS) no longer count in the map extent; the map frame keeps its size.
+    1.0.0 — First release.
